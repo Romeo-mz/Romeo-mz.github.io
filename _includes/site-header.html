@@ -1,0 +1,13 @@
+{%- assign on_home = false -%}
+{%- if page.url == "/" or page.url == "/index.html" -%}{%- assign on_home = true -%}{%- endif -%}
+{%- assign on_blog = false -%}
+{%- if page.collection == "posts" or page.url == "/blog/" -%}{%- assign on_blog = true -%}{%- endif -%}
+<header class="page-header" id="siteNav">
+  <div class="header-content">
+    <a href="{{ '/' | relative_url }}" class="logo" aria-label="Homepage">RM</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="{{ '/' | relative_url }}"{% if on_home %} class="active" aria-current="page"{% endif %}>Portfolio</a>
+      <a href="{{ '/blog/' | relative_url }}"{% if on_blog %} class="active"{% if page.url == "/blog/" %} aria-current="page"{% endif %}{% endif %}>Blog</a>
+    </nav>
+  </div>
+</header>

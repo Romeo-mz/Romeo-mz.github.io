@@ -1,0 +1,9 @@
+{%- if page.url == "/" or page.url == "/index.html" -%}
+<footer class="portfolio-footer" aria-label="Footer">
+  <p>namespace: <span class="footer-mono">romeo-mz</span> &nbsp;·&nbsp; pod: <span class="footer-mono">portfolio</span> &nbsp;·&nbsp; <span class="footer-status">● running</span></p>
+</footer>
+{%- else -%}
+<footer class="portfolio-footer" aria-label="Footer">
+  <p>Designed &amp; built by Romeo Martinez &nbsp;·&nbsp; <a href="{{ '/feed.xml' | relative_url }}" class="footer-link">RSS feed</a></p>
+</footer>
+{%- endif -%}

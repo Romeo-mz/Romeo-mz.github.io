@@ -1,0 +1,57 @@
+title: Romeo Martinez
+tagline: DevOps Engineer
+description: Romeo Martinez — DevOps Engineer at Viseo, founder of Devminds. Cloud infrastructure, CI/CD, and container orchestration.
+url: https://romeo-mz.github.io
+baseurl: ""
+lang: en
+logo: /assets/logo-512.png
+
+author:
+  name: Romeo Martinez
+  url: https://romeo-mz.github.io/
+
+social:
+  name: Romeo Martinez
+  links:
+    - https://github.com/Romeo-mz
+    - https://www.linkedin.com/in/rom%C3%A9o-m-656686210/
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+
+# Keeps the URLs of posts published before the move to Jekyll.
+permalink: /posts/:year-:month-:day-:title:output_ext
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/og-default.png
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      body_class: blog-page
+
+exclude:
+  - package.json
+  - package-lock.json
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - node_modules
+  - vendor
