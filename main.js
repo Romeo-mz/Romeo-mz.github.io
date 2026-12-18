@@ -79,4 +79,27 @@
       });
     });
   }
+
+  /* Copy-link button in the post share bar */
+  var shareCopy = document.querySelector('.post-share-copy');
+  if (shareCopy && navigator.clipboard) {
+    var shareAnnouncer = shareCopy.nextElementSibling;
+    var shareReset;
+    shareCopy.hidden = false;
+    shareCopy.addEventListener('click', function () {
+      navigator.clipboard.writeText(shareCopy.dataset.url).then(function () {
+        shareCopy.textContent = 'Copied';
+        shareAnnouncer.textContent = 'Link copied to clipboard';
+      }, function () {
+        shareCopy.textContent = 'Failed';
+        shareAnnouncer.textContent = 'Could not copy link';
+      }).then(function () {
+        clearTimeout(shareReset);
+        shareReset = setTimeout(function () {
+          shareCopy.textContent = 'Copy link';
+          shareAnnouncer.textContent = '';
+        }, 2000);
+      });
+    });
+  }
 })();

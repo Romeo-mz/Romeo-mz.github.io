@@ -1,0 +1,7 @@
+{%- assign share_url = page.url | absolute_url -%}
+<div class="post-share">
+  <span class="post-share-label">Share</span>
+  <a class="post-share-link" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url | url_encode }}" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
+  <button type="button" class="post-share-link post-share-copy" data-url="{{ share_url }}" hidden>Copy link</button>
+  <span class="visually-hidden" aria-live="polite"></span>
+</div>

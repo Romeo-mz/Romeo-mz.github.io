@@ -1609,6 +1609,44 @@ body.blog-page .logo {
   color: var(--color-accent);
 }
 
+/* Share */
+.post-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-2xl);
+}
+
+.post-share-label {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.post-footer .post-share-link {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+  background: none;
+  border: 2px solid var(--color-border);
+  padding: var(--space-xs) var(--space-md);
+  cursor: pointer;
+  transition: color var(--dur-instant), border-color var(--dur-instant);
+}
+
+.post-footer .post-share-link:hover,
+.post-footer .post-share-link:focus-visible {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
 /* Related posts */
 .related-posts {
   margin-bottom: var(--space-2xl);
