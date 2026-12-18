@@ -3,7 +3,14 @@
 .cursor/
 *.md
 !_posts/*.md
+!linkedin/*.md
+!tools/og/README.md
 .github/
+!.github/
+!.github/workflows/
+!.github/workflows/publish-scheduled-posts.yml
+__pycache__/
+*.py[cod]
 
 # Jekyll
 _site/
