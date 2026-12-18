@@ -1,0 +1,35 @@
+# Rendered by index.html (Open Source section), in this order.
+# status: merged | open | maintainer   post: optional _posts filename (without .md) for a write-up link
+- project: aws/aws-sdk-java-v2
+  title: S3 presigned POST for the Java v2 SDK
+  summary: New S3Presigner#presignPost API for browser form uploads, tested against AWS's published signature test vectors. Addresses a feature request open since 2019.
+  url: https://github.com/aws/aws-sdk-java-v2/pull/6885
+  status: open
+  post: 2026-12-18-presigned-post-aws-sdk-java-v2
+
+- project: floci-io/floci
+  title: Amazon Textract emulation
+  summary: Added Textract to a local AWS emulator, with six API operations, async jobs and integration tests.
+  url: https://github.com/floci-io/floci/pull/719
+  status: merged
+  post: 2026-12-17-adding-textract-to-floci
+
+- project: scireum/s3ninja
+  title: Presigned POST uploads
+  summary: Added policy parsing, signature verification and multipart form handling to the S3 emulator, over three merged PRs.
+  url: https://github.com/scireum/s3ninja/pull/276
+  status: merged
+  post: 2026-01-19-contributing-s3ninja
+
+- project: AlexsJones/llmfit
+  title: Weekly model-database refresh
+  summary: Scheduled CI workflow that keeps the LLM model database up to date, plus issue templates for bug reports.
+  url: https://github.com/AlexsJones/llmfit/pull/585
+  status: merged
+
+- project: Romeo-mz/lokAI
+  title: "lokAI: local AI model recommender"
+  summary: My own Go CLI that detects your hardware, recommends local AI models and installs them with Ollama. Also exports ComfyUI workflows.
+  url: https://github.com/Romeo-mz/lokAI
+  status: maintainer
+  post: 2026-02-25-lokai-ai-model-recommender

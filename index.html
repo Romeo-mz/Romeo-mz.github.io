@@ -87,39 +87,82 @@ layout: default
     </div>
   </section>
 
+  <section class="oss" id="open-source" aria-labelledby="oss-heading">
+    <div class="section-inner">
+      <p class="section-label"># git log --author=romeo-mz</p>
+      <h2 class="section-heading reveal" id="oss-heading">Open Source</h2>
+      <ul class="oss-grid" role="list">
+        {%- for c in site.data.contributions %}
+        {%- assign writeup = nil %}
+        {%- if c.post %}{% for p in site.posts %}{% if p.path contains c.post %}{% assign writeup = p %}{% endif %}{% endfor %}{% endif %}
+        <li class="oss-card reveal">
+          <p class="oss-meta">
+            <span class="oss-project">{{ c.project }}</span>
+            <span class="oss-status oss-status-{{ c.status }}">{% case c.status %}{% when 'merged' %}merged{% when 'open' %}in review{% else %}maintainer{% endcase %}</span>
+          </p>
+          <h3 class="oss-title"><a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.title | escape }}</a></h3>
+          <p class="oss-summary">{{ c.summary | escape }}</p>
+          {%- if writeup %}
+          <a class="oss-writeup" href="{{ writeup.url | relative_url }}">Read the write-up →</a>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+
   <section class="skills" id="skills" aria-label="Skills">
     <div class="section-inner">
       <div class="skills-column reveal">
         <h2 class="section-heading">Tech Stack</h2>
+        {%- for g in site.data.skills.tech %}
+        <h3 class="skills-group">{{ g.group | escape }}</h3>
         <ul class="skills-list" role="list">
-          <li>Docker</li>
-          <li>Kubernetes</li>
-          <li>GitLab CI</li>
-          <li>Azure DevOps</li>
-          <li>Ansible</li>
-          <li>AWS &amp; CDK</li>
-          <li>.NET</li>
-          <li>Python</li>
-          <li>Terraform</li>
-          <li>Linux</li>
-          <li>CI/CD</li>
-          <li>Bash</li>
+          {%- for s in g.items %}
+          <li>{{ s | escape }}</li>
+          {%- endfor %}
         </ul>
+        {%- endfor %}
       </div>
       <div class="skills-column reveal">
         <h2 class="section-heading">Soft Skills</h2>
         <ul class="skills-list" role="list">
-          <li>Adaptability</li>
-          <li>Communication</li>
-          <li>Emotional Intelligence</li>
-          <li>Curiosity</li>
-          <li>Problem-Solving</li>
-          <li>Collaboration</li>
-          <li>Time Management</li>
-          <li>Resilience</li>
-          <li>Creativity</li>
-          <li>Growth Mindset</li>
+          {%- for s in site.data.skills.soft %}
+          <li>{{ s | escape }}</li>
+          {%- endfor %}
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="latest" id="latest" aria-labelledby="latest-heading">
+    <div class="section-inner">
+      <div class="latest-header reveal">
+        <h2 class="section-heading" id="latest-heading">Latest Posts</h2>
+        <a class="btn-ghost" href="{{ '/blog/' | relative_url }}">All posts</a>
+      </div>
+      <div class="blog-articles latest-grid">
+        {%- for post in site.posts limit: 3 %}
+        {%- capture read_time %}{% include read-time.html post=post %}{% endcapture %}
+        <a class="blog-article-card reveal" href="{{ post.url | relative_url }}">
+          <div class="blog-article-header">
+            <div class="blog-article-meta">
+              <div class="blog-tags">
+                {%- for tag in post.tags %}
+                <span class="blog-tag">{{ tag }}</span>
+                {%- endfor %}
+              </div>
+              <time class="blog-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+            </div>
+            <h3 class="blog-article-title">{{ post.title | escape }}</h3>
+            <p class="blog-article-excerpt">{{ post.excerpt | strip_html | strip | escape }}</p>
+          </div>
+          <footer class="blog-article-footer">
+            <span class="read-time">{{ read_time }} min read</span>
+            <span class="read-more" aria-hidden="true">Read →</span>
+          </footer>
+        </a>
+        {%- endfor %}
       </div>
     </div>
   </section>

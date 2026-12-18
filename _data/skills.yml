@@ -1,0 +1,28 @@
+# Rendered by index.html (Tech Stack / Soft Skills).
+tech:
+  - group: Cloud & IaC
+    items: [AWS & CDK, "AWS Emulation (Floci, S3Ninja)", Azure, Terraform]
+  - group: Containers
+    items: [Docker, Kubernetes]
+  - group: CI/CD
+    items: [GitHub Actions, GitLab CI, Azure DevOps]
+  - group: Automation & OS
+    items: [Ansible, Linux, Bash]
+  - group: Languages
+    items: [Python, Java, Go, .NET]
+  - group: Observability & Security
+    items: [Prometheus, Grafana, SBOM & Supply Chain]
+  - group: AI Tooling
+    items: [Local LLMs, Ollama, AI-assisted Engineering]
+
+soft:
+  - Adaptability
+  - Communication
+  - Emotional Intelligence
+  - Curiosity
+  - Problem-Solving
+  - Collaboration
+  - Time Management
+  - Resilience
+  - Creativity
+  - Growth Mindset
