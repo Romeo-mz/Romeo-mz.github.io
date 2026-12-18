@@ -116,10 +116,10 @@ layout: default
       <div class="skills-column reveal">
         <h2 class="section-heading">Tech Stack</h2>
         {%- for g in site.data.skills.tech %}
-        <h3 class="skills-group">{{ g.group }}</h3>
+        <h3 class="skills-group">{{ g.group | escape }}</h3>
         <ul class="skills-list" role="list">
           {%- for s in g.items %}
-          <li>{{ s }}</li>
+          <li>{{ s | escape }}</li>
           {%- endfor %}
         </ul>
         {%- endfor %}
@@ -128,7 +128,7 @@ layout: default
         <h2 class="section-heading">Soft Skills</h2>
         <ul class="skills-list" role="list">
           {%- for s in site.data.skills.soft %}
-          <li>{{ s }}</li>
+          <li>{{ s | escape }}</li>
           {%- endfor %}
         </ul>
       </div>

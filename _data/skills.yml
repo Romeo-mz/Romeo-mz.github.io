@@ -1,7 +1,7 @@
 # Rendered by index.html (Tech Stack / Soft Skills).
 tech:
   - group: Cloud & IaC
-    items: [AWS & CDK, Azure, Terraform]
+    items: [AWS & CDK, "AWS Emulation (Floci, S3Ninja)", Azure, Terraform]
   - group: Containers
     items: [Docker, Kubernetes]
   - group: CI/CD
