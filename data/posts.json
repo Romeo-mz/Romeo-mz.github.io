@@ -1,74 +1,16 @@
+---
+layout: null
+sitemap: false
+---
 [
+{%- for post in site.posts %}
   {
-    "title": "6,970 Requests Served, All Garbage: Running iocaine Against AI Crawlers",
-    "excerpt": "I ran iocaine against a simulated AI crawler swarm. Every request got garbage. The backend never saw one. Here's the setup, the config, and what the Grafana dashboard shows.",
-    "date": "2026-05-05",
-    "tags": ["Security", "AI", "DevOps"],
-    "readTime": "6 min read",
-    "href": "/posts/2026-05-05-poisoning-ai-crawlers-iocaine.html"
-  },
-  {
-    "title": "AI Is Changing Open Source, and Not in the Way You Think",
-    "excerpt": "AI is reshaping open source from every angle: contribution patterns, maintainer workload, licensing debates, and the tools themselves. Here's where things actually stand.",
-    "date": "2026-03-18",
-    "tags": ["Open Source", "AI"],
-    "readTime": "8 min read",
-    "href": "/posts/2026-03-18-open-source-ai-changes-everything.html"
-  },
-  {
-    "title": "Lokai: A CLI That Recommends AI Models Based on Your Hardware",
-    "excerpt": "I built Lokai, a Go CLI that detects your hardware and recommends the best local AI models from a 100+ curated catalog — then installs them via Ollama in one step.",
-    "date": "2026-02-25",
-    "tags": ["Go", "AI", "Open Source"],
-    "readTime": "6 min read",
-    "href": "/posts/2026-02-25-lokai-ai-model-recommender.html"
-  },
-  {
-    "title": "Cyber Resilience Act, SBOM, and Why DevOps Becomes Mandatory",
-    "excerpt": "A practical guide to CRA obligations, SBOM expectations, and why DevOps automation is now essential for compliance.",
-    "date": "2026-02-18",
-    "tags": ["Cybersecurity", "CRA", "DevOps"],
-    "readTime": "10 min read",
-    "href": "/posts/2026-02-18-cyber-resilience-act-sbom-devops.html"
-  },
-  {
-    "title": "A Safer Container Ecosystem with Docker: Free Docker Hardened Images",
-    "excerpt": "Why Docker Hardened Images are a strong security initiative, plus practical caveats around versions, pull behavior, and non-root defaults.",
-    "date": "2026-01-10",
-    "tags": ["Docker", "Security", "DevOps"],
-    "readTime": "3 min read",
-    "href": "/posts/2026-02-12-safer-container-ecosystem-docker-hardened-images.html"
-  },
-  {
-    "title": "Why HTML Formatting Matters for Blog Posts",
-    "excerpt": "How semantic HTML structure improves readability, visual flow, and SEO—plus clean humor techniques that keep technical writing human.",
-    "date": "2026-02-12",
-    "tags": ["Writing", "Web", "HTML"],
-    "readTime": "5 min read",
-    "href": "/posts/2026-02-12-why-html-formatting-matters.html"
-  },
-  {
-    "title": "Monitoring Kubernetes Clusters with k9s",
-    "excerpt": "How I use k9s, the terminal-based UI for Kubernetes, to efficiently monitor and manage my clusters.",
-    "date": "2026-01-07",
-    "tags": ["Kubernetes", "DevOps"],
-    "readTime": "4 min read",
-    "href": "/posts/2026-01-07-monitoring-k9s.html"
-  },
-  {
-    "title": "Upgrading Kubernetes Clusters with Ansible",
-    "excerpt": "Automating K8s cluster upgrades using Ansible playbooks for reliable, repeatable deployments.",
-    "date": "2025-12-05",
-    "tags": ["Ansible", "Kubernetes", "DevOps"],
-    "readTime": "5 min read",
-    "href": "/posts/2025-12-05-upgrading-k8s-ansible.html"
-  },
-  {
-    "title": "Contributing to S3Ninja: Adding Presigned POST Support",
-    "excerpt": "My open source contribution to S3Ninja, implementing presigned POST operations for better AWS S3 compatibility.",
-    "date": "2026-01-19",
-    "tags": ["Open Source", "AWS", "DevOps"],
-    "readTime": "4 min read",
-    "href": "/posts/2026-01-19-contributing-s3ninja.html"
-  }
+    "title": {{ post.title | jsonify }},
+    "excerpt": {{ post.excerpt | strip_html | strip | jsonify }},
+    "date": "{{ post.date | date: '%Y-%m-%d' }}",
+    "tags": {{ post.tags | jsonify }},
+    "readTime": "{% include read-time.html post=post %} min read",
+    "href": {{ post.url | relative_url | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
 ]

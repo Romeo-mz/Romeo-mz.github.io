@@ -1,5 +1,53 @@
-/* Fonts: Space Grotesk (display), Inter (body), JetBrains Mono (code) */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+/* Fonts: Space Grotesk (display), Inter (body), JetBrains Mono (code).
+   Self-hosted variable fonts under the SIL Open Font License (see assets/fonts/OFL-*.txt). */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('/assets/fonts/jetbrains-mono-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('/assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fonts/space-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fonts/space-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 /* ========== RESET ========== */
 *, *::before, *::after {
@@ -9,20 +57,39 @@
 }
 
 /* ========== DESIGN TOKENS — EDITORIAL BRUTALISM ========== */
+/* Accent hue rotates through the color wheel. OKLCH keeps lightness constant,
+   so every hue stays above WCAG AA contrast on the page and code backgrounds. */
+@property --accent-hue {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 350;
+}
+
 :root {
+  color-scheme: light dark;
+
   /* Palette — 60/30/10 */
   --color-bg: #FFFFFF;
   --color-bg-alt: #F5F5F5;
   --color-text: #111111;
   --color-text-muted: #555555;
-  --changing-color: hsl(340deg, 80%, 70%);
-  --color-accent: var(--changing-color, #D14D72);
-  --color-accent-hover: #B83D5E;
-  --color-accent-subtle: rgba(209, 77, 114, 0.08);
+  --accent-hue: 350;
+  --color-accent: #B8325E;
+  --color-accent-hover: #8F2448;
   --color-border: #111111;
   --color-border-light: #E0E0E0;
   --color-code-bg: #F0F0F0;
   --color-surface: #FAFAFA;
+
+  /* Syntax highlighting */
+  --syntax-comment: #5F6368;
+  --syntax-keyword: #8A2BB0;
+  --syntax-string: #1F7A3A;
+  --syntax-number: #A14800;
+  --syntax-function: #1D5FB5;
+  --syntax-variable: #9C2C2C;
+
+  animation: accent-cycle 6s linear infinite;
 
   /* Typography */
   --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -61,6 +128,47 @@
   --dur-fast: 0.15s;
   --dur-normal: 0.25s;
   --ease-sharp: cubic-bezier(0, 0, 0.2, 1);
+}
+
+@supports (color: oklch(0.5 0.1 0)) {
+  :root {
+    --color-accent: oklch(0.48 0.15 var(--accent-hue));
+    --color-accent-hover: oklch(0.40 0.15 var(--accent-hue));
+  }
+}
+
+@keyframes accent-cycle {
+  to { --accent-hue: 710; }
+}
+
+/* ========== DARK MODE ========== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0F0F10;
+    --color-bg-alt: #1A1A1C;
+    --color-text: #EDEDED;
+    --color-text-muted: #A3A3A3;
+    --color-accent: #F08AAE;
+    --color-accent-hover: #F8B8CE;
+    --color-border: #EDEDED;
+    --color-border-light: #2E2E31;
+    --color-code-bg: #1C1C1F;
+    --color-surface: #151517;
+
+    --syntax-comment: #9AA0A6;
+    --syntax-keyword: #D7A6F5;
+    --syntax-string: #8FD19E;
+    --syntax-number: #F2B27A;
+    --syntax-function: #8AB4F8;
+    --syntax-variable: #F28B82;
+  }
+
+  @supports (color: oklch(0.5 0.1 0)) {
+    :root {
+      --color-accent: oklch(0.78 0.13 var(--accent-hue));
+      --color-accent-hover: oklch(0.86 0.10 var(--accent-hue));
+    }
+  }
 }
 
 /* ========== BASE ========== */
@@ -185,6 +293,7 @@ img {
 .page-header.scrolled {
   border-bottom-color: var(--color-border-light);
   background: rgba(255, 255, 255, 0.9);
+  background: color-mix(in srgb, var(--color-bg) 90%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -584,6 +693,7 @@ img {
 
 .focus-item:hover[data-n]::before {
   color: rgba(255, 255, 255, 0.45);
+  color: color-mix(in srgb, var(--color-bg) 55%, transparent);
 }
 
 .focus-item.reveal.visible:nth-child(2) { transition-delay: 0.08s; }
@@ -782,6 +892,9 @@ img {
 
 /* ========== REDUCED MOTION ========== */
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    animation: none;
+  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -861,6 +974,19 @@ body.blog-page .logo {
   font-weight: 400;
 }
 
+.subtitle-link,
+.footer-link {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.subtitle-link:hover,
+.footer-link:hover {
+  color: var(--color-accent);
+}
+
 /* Search */
 .blog-search {
   margin-top: var(--space-2xl);
@@ -924,6 +1050,7 @@ body.blog-page .logo {
   padding: 0.5rem 1rem;
   border: 2px solid var(--color-border);
   background: transparent;
+  color: var(--color-text);
   font-family: var(--font-display);
   font-size: var(--text-xs);
   font-weight: 700;
@@ -950,6 +1077,7 @@ body.blog-page .logo {
   padding: 0.5rem 1rem;
   border: 2px solid var(--color-border);
   background: transparent;
+  color: var(--color-text);
   font-family: var(--font-display);
   font-size: var(--text-xs);
   font-weight: 600;
@@ -978,6 +1106,10 @@ body.blog-page .logo {
 
 .blog-article-card:last-child {
   border-bottom: none;
+}
+
+.blog-article-card[hidden] {
+  display: none;
 }
 
 .blog-article-card:hover {
@@ -1070,35 +1202,6 @@ body.blog-page .logo {
   font-size: var(--text-base);
 }
 
-/* Error state */
-.blog-error {
-  text-align: center;
-  padding: var(--space-2xl) var(--space-md);
-  color: var(--color-text-muted);
-  border: 1px solid var(--color-border-light);
-  margin-bottom: var(--space-xl);
-}
-
-.blog-error button {
-  margin-top: var(--space-md);
-  padding: 0.6rem 1.5rem;
-  min-height: 44px;
-  border: 2px solid var(--color-border);
-  background: transparent;
-  font-family: var(--font-display);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  transition: background var(--dur-instant), color var(--dur-instant);
-}
-
-.blog-error button:hover {
-  background: var(--color-text);
-  color: var(--color-bg);
-}
-
 /* ==================================================================
    BLOG POST — Editorial Brutalism
    ================================================================== */
@@ -1140,6 +1243,52 @@ body.blog-page .logo {
 .post-meta .blog-tag {
   font-family: var(--font-display);
   font-weight: 700;
+}
+
+.post-meta a.blog-tag:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Table of contents */
+.post-toc {
+  max-width: 65ch;
+  margin-bottom: var(--space-2xl);
+  padding: var(--space-lg) var(--space-xl);
+  border: 2px solid var(--color-border);
+}
+
+.post-toc-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.post-toc ol {
+  margin-left: 1.2rem;
+  font-size: var(--text-sm);
+  line-height: var(--line-snug);
+}
+
+.post-toc li {
+  margin: 0.4rem 0;
+}
+
+.post-toc a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-light);
+  text-underline-offset: 3px;
+}
+
+.post-toc a:hover {
+  color: var(--color-accent);
+  text-decoration-color: currentColor;
 }
 
 /* Post content */
@@ -1218,6 +1367,45 @@ body.blog-page .logo {
   font-weight: 400;
 }
 
+/* Code blocks: copy button and syntax highlighting (Rouge token classes) */
+.code-block {
+  position: relative;
+  margin: var(--space-xl) 0;
+}
+
+.post-content .code-block pre {
+  margin: 0;
+}
+
+.code-copy {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--color-border-light);
+  background: var(--color-code-bg);
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: color var(--dur-instant), border-color var(--dur-instant);
+}
+
+.code-copy:hover {
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .ch, .highlight .cd, .highlight .cp, .highlight .cpf { color: var(--syntax-comment); font-style: italic; }
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kt, .highlight .kc, .highlight .kv, .highlight .ow { color: var(--syntax-keyword); }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .se, .highlight .sh, .highlight .si, .highlight .sx, .highlight .sr, .highlight .ss, .highlight .dl, .highlight .gi { color: var(--syntax-string); }
+.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .mo, .highlight .mb, .highlight .mx, .highlight .il { color: var(--syntax-number); }
+.highlight .nf, .highlight .fm, .highlight .nb, .highlight .bp, .highlight .nc, .highlight .nn { color: var(--syntax-function); }
+.highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi, .highlight .na, .highlight .nt, .highlight .no, .highlight .gd { color: var(--syntax-variable); }
+
 .post-content a {
   color: var(--color-accent);
   text-decoration: underline;
@@ -1276,6 +1464,91 @@ body.blog-page .logo {
 .post-footer a:hover,
 .post-footer .read-link:hover {
   color: var(--color-accent);
+}
+
+/* Related posts */
+.related-posts {
+  margin-bottom: var(--space-2xl);
+}
+
+.related-posts-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.related-posts ul {
+  list-style: none;
+}
+
+.related-posts li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.post-footer .related-posts a {
+  font-size: var(--text-base);
+  text-transform: none;
+  letter-spacing: -0.01em;
+  line-height: var(--line-snug);
+}
+
+.related-posts time {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* Previous / next */
+.post-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin-bottom: var(--space-2xl);
+}
+
+.post-footer .post-nav-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-lg);
+  border: 2px solid var(--color-border);
+  text-transform: none;
+  letter-spacing: normal;
+  transition: background var(--dur-instant), color var(--dur-instant);
+}
+
+.post-footer .post-nav-link:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.post-nav-next {
+  grid-column: 2;
+  text-align: right;
+}
+
+.post-nav-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.post-nav-title {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: var(--line-snug);
 }
 
 /* ==================================================================
@@ -1355,6 +1628,37 @@ body.blog-page .logo {
   .blog-filters {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .filter-section-tags {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    width: 100%;
+  }
+
+  .tag-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: var(--space-xs);
+    scrollbar-width: thin;
+  }
+
+  .tag-filter-btn {
+    flex: 0 0 auto;
+  }
+
+  .tag-filter-btn:focus-visible {
+    outline-offset: -6px;
+  }
+
+  .post-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .post-nav-next {
+    grid-column: auto;
   }
 
   .blog-hub-header h1 {

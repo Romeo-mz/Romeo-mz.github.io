@@ -1,4 +1,4 @@
-/* main.js — IntersectionObserver scroll reveal + nav scroll state */
+/* main.js — scroll reveal, nav scroll state and code copy buttons */
 (function () {
   'use strict';
 
@@ -40,14 +40,43 @@
     navObserver.observe(sentinel);
   }
 
-  /* Change highlight color */
-    var root = document.documentElement;
-    var hue = 340;
-    function animateHue() {
-      hue = (hue + 1) % 360;
-      root.style.setProperty('--changing-color', 'hsl(' + hue + 'deg, 80%, 70%)');
-      requestAnimationFrame(animateHue);
-    }
-    requestAnimationFrame(animateHue);
+  /* Copy buttons on code blocks in posts */
+  var blocks = document.querySelectorAll('.post-content pre');
+  if (blocks.length && navigator.clipboard) {
+    blocks.forEach(function (pre) {
+      var wrapper = document.createElement('div');
+      wrapper.className = 'code-block';
+      pre.parentNode.insertBefore(wrapper, pre);
+      wrapper.appendChild(pre);
+
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'code-copy';
+      button.textContent = 'Copy';
+      wrapper.appendChild(button);
+
+      var announcer = document.createElement('span');
+      announcer.className = 'visually-hidden';
+      announcer.setAttribute('aria-live', 'polite');
+      wrapper.appendChild(announcer);
+
+      var reset;
+      button.addEventListener('click', function () {
+        var code = pre.querySelector('code') || pre;
+        navigator.clipboard.writeText(code.innerText.replace(/\n$/, '')).then(function () {
+          button.textContent = 'Copied';
+          announcer.textContent = 'Code copied to clipboard';
+        }, function () {
+          button.textContent = 'Failed';
+          announcer.textContent = 'Could not copy code';
+        }).then(function () {
+          clearTimeout(reset);
+          reset = setTimeout(function () {
+            button.textContent = 'Copy';
+            announcer.textContent = '';
+          }, 2000);
+        });
+      });
+    });
   }
-)();
+})();

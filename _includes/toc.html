@@ -1,0 +1,17 @@
+{%- comment -%}
+  Table of contents built from the <h2 id="..."> headings kramdown generates.
+  Shown only when a post has at least three sections.
+{%- endcomment -%}
+{%- assign toc_parts = include.html | split: '<h2 id="' -%}
+{%- if toc_parts.size > 3 -%}
+<nav class="post-toc" aria-labelledby="post-toc-title">
+  <p class="post-toc-title" id="post-toc-title">On this page</p>
+  <ol>
+    {%- for part in toc_parts offset: 1 %}
+    {%- assign toc_id = part | split: '"' | first -%}
+    {%- assign toc_label = part | split: '</h2>' | first | remove_first: toc_id | remove_first: '">' | strip_html | strip %}
+    <li><a href="#{{ toc_id }}">{{ toc_label }}</a></li>
+    {%- endfor %}
+  </ol>
+</nav>
+{%- endif -%}

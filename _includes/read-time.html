@@ -1,0 +1,8 @@
+{%- comment -%}
+  Minutes to read a post: front matter read_time, otherwise 200 words per minute.
+{%- endcomment -%}
+{%- if include.post.read_time -%}
+{{ include.post.read_time }}
+{%- else -%}
+{{ include.post.content | strip_html | number_of_words | plus: 199 | divided_by: 200 | at_least: 1 }}
+{%- endif -%}

@@ -1,0 +1,34 @@
+{%- comment -%}
+  Up to three other posts, preferring those that share the most tags.
+  Passes go from 3 shared tags down to 1; the first pass also takes posts sharing more than 3.
+{%- endcomment -%}
+{%- assign related = "" | split: "" -%}
+{%- for min_shared in (1..3) reversed -%}
+  {%- for post in site.posts -%}
+    {%- if related.size >= 3 -%}{%- break -%}{%- endif -%}
+    {%- if post.url == page.url -%}{%- continue -%}{%- endif -%}
+    {%- assign shared = 0 -%}
+    {%- for tag in post.tags -%}
+      {%- if page.tags contains tag -%}{%- assign shared = shared | plus: 1 -%}{%- endif -%}
+    {%- endfor -%}
+    {%- assign pick = false -%}
+    {%- if shared == min_shared -%}{%- assign pick = true -%}{%- endif -%}
+    {%- if min_shared == 3 and shared > 3 -%}{%- assign pick = true -%}{%- endif -%}
+    {%- if pick -%}
+      {%- assign related = related | push: post -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- if related.size > 0 %}
+<section class="related-posts" aria-labelledby="related-posts-title">
+  <h2 class="related-posts-title" id="related-posts-title">Related posts</h2>
+  <ul>
+    {%- for post in related %}
+    <li>
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif -%}
